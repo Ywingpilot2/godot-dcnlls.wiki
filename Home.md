@@ -18,3 +18,6 @@ For a Loading Scene to function, all it needs is the `LoadMaster` node to be pre
 The Profile Database is technically the only item here which is optional, however it is still suggested to implement it. It contains a list of all the game specific configuration options the user can set. By default, profile options for the Display, Graphics, and some misc game configuration settings are included(they must be manually added to the `ProfileOptionsDatabase`'s list of settings however).
 
 Setting it up is very simple, like the LevelDatabase, you create a resource of the `ProfileOptionDatabase` type and you set the path of the setting to it. Then you add your profile options and set its defaults.
+
+## Putting it all together
+TODO: discuss the scene structure with having a root scene, then creating a basic level for it to load into.
