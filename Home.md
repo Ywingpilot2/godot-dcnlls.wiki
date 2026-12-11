@@ -4,7 +4,7 @@ DCNLLS is best summarized as an all in one set of C# dotnet developer tools for 
 All of these systems are designed with the idea in mind of being somewhat flexible while also being very approachable. The level and logic systems for example can be setup by engineers to make it relatively easy for game designers, UI designers and level designers to do their work with next to no programming. 
 
 # Quick Start Guide
-To start, there are 3 project settings we need to set for DCNLLS to function: Loading Scene, Level Manager, and Profile Database. 
+To start, there are 4 project settings we need to set for DCNLLS to function: Loading Scene, Level Manager, and Profile Database. 
 
 ## The Level Manager
 The Level Manager is a resource with the `LevelManager` script. Its job is to act as a database containing information about all the levels of the game, allowing the Lobby and `LoadMaster` to negotiate on syncing and loading levels. The `LevelManager` holds an array of `LevelInfo`s, which each store an ID(without spaces), a name(can be anything), a description(can also be anything), and a path to the scene to use. The scene must have its root node as a node of the type `LevelRoot`.
@@ -22,6 +22,6 @@ Setting it up is very simple, like the LevelDatabase, you create a resource of t
 ## Putting it all together
 Now lets get the game to launch with all these systems in play. For the main scene, you will want to create a scene with a `LevelRoot` as its root node and a `LoadMaster` in it. We will refer to this scene as Intro. Your Intro scene should require as little to be loaded as possible, as to make the boot times quick. In the `LoadMaster`'s properties set `AutoLoad` to false so it only loads once the scene has fully loaded, and create a new `LoadLevelInfo` resource for `OverrideLoadInfo`. The `LoadLevelInfo` is sent to the `Lobby` and used to determine what level to load and how. Using the `LevelRoot`'s `OnGameLoaded` signal you should call the `BeginLoad` method to begin loading after the game is fully booted.
 
-Now before we continue with our Intro scene, we should also make a main menu level. Yes, even the main menu should be a level! To do this, we simply create another scene with its root node as a `LevelRoot`, then we in our Level Database create a new `LevelInfo` which points to our main menu scene.
+Now before we continue with our Intro scene, we should also make a main menu level. Yes, even the main menu should be a level! To do this, we simply create another scene with its root node as a `LevelRoot`, then we in our Level Database create a new `LevelInfo` which points to our main menu scene. Once you have done this, you should also go into your project settings and set Default Level to the ID of the main menu level.
 
 Once that is done, we can return back to our Intro scene, and set the `OverrideLoadInfo`'s `LevelId` property to the ID for our main menu. With that done, we now have a game that starts up, then loads into the main menu of the game. With a Loading Scene, we can add even more levels and load between them using the `Load_{Level}` commands in the developer console. All of this will be synced between all players seamlessly.
